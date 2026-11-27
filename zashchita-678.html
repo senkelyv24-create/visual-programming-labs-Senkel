@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Защита, лабы 6–8 — Сенкель</title>
+  <style>
+    body { margin: 0; background: #f6f3ec; color: #1c1915; font: 20px/1.45 "Segoe UI", sans-serif; }
+    main { max-width: 860px; margin: 0 auto; padding: 28px 16px 70px; }
+    h1 { font-size: 34px; margin: 0 0 8px; }
+    h2 { font-size: 26px; margin: 28px 0 8px; }
+    h3 { font-size: 22px; margin: 0 0 6px; }
+    p { margin: 0 0 8px; }
+    a { color: #1b4332; }
+    section { background: #fffdf8; border: 1px solid #e4ddd0; border-radius: 14px; padding: 14px 16px; margin: 12px 0; }
+    .say { background: #eef6ea; border-radius: 10px; padding: 10px 12px; margin: 8px 0; }
+    .mean { color: #3d4a34; }
+    img { width: 100%; border-radius: 8px; border: 1px solid #e4ddd0; margin-top: 8px; }
+    code { font-family: Consolas, monospace; font-size: 16px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Текст для защиты. Лабы 6, 7 и 8</h1>
+  <p>Сенкель Ярослав, ИИ-241. Зелёное — говорить. Серое — чтобы самому понимать.</p>
+
+  <section>
+    <h3>Что открыть</h3>
+    <p>Репозиторий: <a href="https://github.com/senkelyv24-create/visual-programming-labs-Senkel">github.com/senkelyv24-create/visual-programming-labs-Senkel</a></p>
+    <p>Лаба 6, отчёт: <a href="https://github.com/senkelyv24-create/visual-programming-labs-Senkel/blob/main/lab6/docs/report.md">lab6/docs/report.md</a></p>
+    <p>Лаба 6, файл для Kodular: <a href="https://github.com/senkelyv24-create/visual-programming-labs-Senkel/blob/main/lab6/exports/lab6-senkel.aia">lab6-senkel.aia</a></p>
+    <p>Лаба 7, страница картотеки: <a href="https://htmlpreview.github.io/?https://raw.githubusercontent.com/senkelyv24-create/visual-programming-labs-Senkel/main/lab7/exports/lab7-senkel.html">Senkel's Camera Bench</a></p>
+    <p>Лаба 8, описание API: <a href="https://github.com/senkelyv24-create/visual-programming-labs-Senkel/blob/main/lab8/exports/openapi.yaml">openapi.yaml</a></p>
+    <p class="mean">Живые запросы восьмой лабы открываются только после команды <code>python server.py</code> в папке lab8. Тогда в браузере: <a href="http://127.0.0.1:8088/docs">127.0.0.1:8088/docs</a>, <a href="http://127.0.0.1:8088/api/gear?category=tent&amp;page=1&amp;per_page=5&amp;sort=daily_price">список палаток</a>, <a href="http://127.0.0.1:8088/api/gear/1/summary">сводка</a>, <a href="http://127.0.0.1:8088/api/weather?city=Grodno">погода Гродно</a>.</p>
+  </section>
+
+  <h2>Лаба 6. Kodular</h2>
+
+  <section>
+    <div class="say"><p>Приложение «Приветствие», проект lab6-senkel-hello. На каждом экране фамилия Senkel. Файл .aia импортируется в Kodular. Внутри архива три экрана: у каждого есть схема компонентов и блоки.</p></div>
+    <p class="mean">.scm — что лежит на экране. .bky — что происходит по нажатию. Скрипт build_aia.py собирает архив и проверяет, что блок не ссылается на чужой компонент.</p>
+    <img src="lab6/screenshots/01-screen1.png" alt="Экран приветствия">
+  </section>
+
+  <section>
+    <h3>Кнопка «Поздороваться»</h3>
+    <div class="say"><p>Если поле пустое, подпись становится «Введите имя!». Если введено имя, join склеивает три куска: «Привет, », текст поля и «!». Для Ярослава получается «Привет, Ярослав!».</p></div>
+    <p class="mean">Это одно условие if / else и одна склейка строк. Дальше по этой же ветке имя запоминается, показывается плашка и фраза читается вслух.</p>
+    <img src="lab6/screenshots/02-blocks-base.png" alt="Блоки кнопки">
+  </section>
+
+  <section>
+    <h3>TinyDB</h3>
+    <div class="say"><p>Имя пишется в TinyDB под меткой name. При следующем запуске Screen.Initialize читает метку. Если она не пустая, поле заполняется само и подпись становится «С возвращением, Ярослав!».</p></div>
+    <p class="mean">TinyDB хранит значение на телефоне между запусками. Пустая метка оставляет текст «Здесь будет приветствие».</p>
+    <img src="lab6/screenshots/03-achievement-tinydb.png" alt="Блоки старта">
+  </section>
+
+  <section>
+    <h3>Плашка, второй экран, сайт</h3>
+    <div class="say"><p>Notifier.ShowAlert показывает короткую плашку с тем же текстом, что на экране. TextToSpeech говорит эту фразу по-русски. «О приложении» открывает Screen2 и не закрывает Screen1. Назад делает close screen. На втором экране калькулятор: 7 и 3 дают сумму 10. «Сайт ГрГУ» открывает ScreenWeb, WebViewer грузит grsu.by.</p></div>
+    <p class="mean">Screen1 закрывать нельзя. Переход между экранами с анимацией fade.</p>
+    <img src="lab6/screenshots/04-achievement-notifier.png" alt="Приветствие и плашка">
+    <img src="lab6/screenshots/05-achievement-calculator.png" alt="Калькулятор">
+    <img src="lab6/screenshots/06-achievement-web.png" alt="Сайт университета">
+  </section>
+
+  <h2>Лаба 7. Notion</h2>
+
+  <section>
+    <div class="say"><p>Картотека мастерской плёночных аппаратов, страница Senkel's Camera Bench. Четыре базы по двенадцать записей: камеры, заказы, запчасти и пробные кадры. Заказ, запчасть и кадр ссылаются на камеру.</p></div>
+    <p class="mean">Это не каталог растений из третьей лабы. Связь одна и та же: всё крутится вокруг конкретной камеры. Страница отдана экспортом, живой публикации в Notion нет.</p>
+    <img src="lab7/screenshots/01-main-page.png" alt="Камеры">
+  </section>
+
+  <section>
+    <h3>Формула и rollup</h3>
+    <div class="say"><p>DaysOpen считает дни от открытия до закрытия. Если заказ ещё открыт, дни считаются до 27 ноября 2026. StatusText: готовый заказ пишет «закрыт за N дней», больше 14 дней и не готов — «просрочен». Шторки Zenit-E открыты 25 дней, это просрочка. Чистка FED-2 закрыта за 11 дней. На карточке камеры rollup показывает число заказов, сколько ещё открыто и сколько денег ушло. У Zenit-E это 1, 1 и 45 рублей.</p></div>
+    <p class="mean">IsOpen равен 1, пока статус не «готов», и 0, когда готов. Rollup суммирует эти единицы, поэтому закрытый ремонт в «открытые» не попадает.</p>
+    <img src="lab7/screenshots/03-repairs.png" alt="Заказы">
+    <img src="lab7/screenshots/05-formula.png" alt="Формула">
+  </section>
+
+  <section>
+    <h3>Кнопки и запчасти</h3>
+    <div class="say"><p>«Закрыть заказ» ставит статус готов и записывает дату закрытия. «Следующий этап» идёт по цепочке: диагностика, запчасти, сборка, готов. Шаблон новой записи сразу ставит диагностику, сегодняшнюю дату и нулевую цену. У запчасти StockValue — это цена умножить на остаток. В колонке Cameras видно, к каким аппаратам деталь подходит.</p></div>
+    <p class="mean">Кнопка меняет поля той же строки. Формула сама ничего не хранит, она пересчитывается.</p>
+    <img src="lab7/screenshots/04-relations.png" alt="Запчасти">
+  </section>
+
+  <h2>Лаба 8. Xano</h2>
+
+  <section>
+    <div class="say"><p>Бэкенд проката Senkel Trail, workspace lab8-senkel-api. Четыре таблицы: клиенты, вещи, выдачи и осмотры. Выдача ссылается на клиента и на вещь. Осмотр ссылается на вещь. Фамилия Senkel видна на странице описания.</p></div>
+    <p class="mean">На бесплатном плане нет Middleware, поэтому токен проверяется внутри самого эндпоинта. Локальный server.py отвечает теми же путями, что записаны в openapi.yaml.</p>
+    <img src="lab8/screenshots/01-docs.png" alt="Имя workspace">
+  </section>
+
+  <section>
+    <h3>Список и сводка</h3>
+    <div class="say"><p>GET /api/gear принимает категорию, страницу и сортировку. Запрос палаток вернул две вещи: сначала тент за 12 рублей, потом «Палатка Senkel 2» за 18,5. Сводка по этой палатке: две выдачи, пять дней, выручка 92,5. Последний осмотр: «Дуги целые, тент без дыр».</p></div>
+    <p class="mean">Выручку считает одна функция rental_total: дни умножить на цену за сутки. Её же вызывают список выдач и сводка, умножение не скопировано дважды.</p>
+    <img src="lab8/screenshots/02-gear-list.png" alt="Список палаток">
+    <img src="lab8/screenshots/03-summary.png" alt="Сводка">
+  </section>
+
+  <section>
+    <h3>Токен и погода</h3>
+    <div class="say"><p>PATCH без токена отвечает 401, «Нужен токен». Вход senkel@lab8.local с паролем senkel-lab8 даёт 200 и token. С токеном правка проходит. Погода: наш сервер спрашивает Open-Meteo и отдаёт уже свой JSON. Для слова Grodno берётся Гродно в Беларуси, не польская деревня. В проверке было −2,4 градуса, широта 53,6758, долгота 23,82887.</p></div>
+    <p class="mean">Пользователь говорит только с нашим API. Чужой сервер погоды он не вызывает.</p>
+    <img src="lab8/screenshots/05-auth.png" alt="401 и вход">
+    <img src="lab8/screenshots/04-weather.png" alt="Погода">
+  </section>
+</main>
+</body>
+</html>
