@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "client_id": 1,
+    "gear_id": 1,
+    "starts_at": "2026-06-12T08:00:00Z",
+    "days": 3,
+    "returned": true
+  },
+  {
+    "id": 2,
+    "client_id": 2,
+    "gear_id": 3,
+    "starts_at": "2026-06-18T08:00:00Z",
+    "days": 2,
+    "returned": true
+  },
+  {
+    "id": 3,
+    "client_id": 3,
+    "gear_id": 9,
+    "starts_at": "2026-07-01T08:00:00Z",
+    "days": 5,
+    "returned": true
+  },
+  {
+    "id": 4,
+    "client_id": 4,
+    "gear_id": 5,
+    "starts_at": "2026-07-14T08:00:00Z",
+    "days": 4,
+    "returned": true
+  },
+  {
+    "id": 5,
+    "client_id": 6,
+    "gear_id": 2,
+    "starts_at": "2026-08-02T08:00:00Z",
+    "days": 2,
+    "returned": true
+  },
+  {
+    "id": 6,
+    "client_id": 7,
+    "gear_id": 7,
+    "starts_at": "2026-08-20T08:00:00Z",
+    "days": 6,
+    "returned": true
+  },
+  {
+    "id": 7,
+    "client_id": 8,
+    "gear_id": 6,
+    "starts_at": "2026-09-03T08:00:00Z",
+    "days": 3,
+    "returned": true
+  },
+  {
+    "id": 8,
+    "client_id": 9,
+    "gear_id": 10,
+    "starts_at": "2026-09-15T08:00:00Z",
+    "days": 7,
+    "returned": true
+  },
+  {
+    "id": 9,
+    "client_id": 10,
+    "gear_id": 8,
+    "starts_at": "2026-10-01T08:00:00Z",
+    "days": 2,
+    "returned": true
+  },
+  {
+    "id": 10,
+    "client_id": 11,
+    "gear_id": 12,
+    "starts_at": "2026-10-18T08:00:00Z",
+    "days": 4,
+    "returned": true
+  },
+  {
+    "id": 11,
+    "client_id": 1,
+    "gear_id": 3,
+    "starts_at": "2026-11-20T08:00:00Z",
+    "days": 3,
+    "returned": false
+  },
+  {
+    "id": 12,
+    "client_id": 12,
+    "gear_id": 1,
+    "starts_at": "2026-11-22T08:00:00Z",
+    "days": 2,
+    "returned": false
+  }
+]

@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "title": "Палатка Senkel 2",
+    "category": "tent",
+    "daily_price": 18.5,
+    "weight_g": 2400,
+    "available": true
+  },
+  {
+    "id": 2,
+    "title": "Тент 3x3",
+    "category": "tent",
+    "daily_price": 12.0,
+    "weight_g": 1800,
+    "available": true
+  },
+  {
+    "id": 3,
+    "title": "Спальник +5",
+    "category": "sleep",
+    "daily_price": 7.5,
+    "weight_g": 1100,
+    "available": true
+  },
+  {
+    "id": 4,
+    "title": "Коврик пенка",
+    "category": "sleep",
+    "daily_price": 2.0,
+    "weight_g": 400,
+    "available": false
+  },
+  {
+    "id": 5,
+    "title": "Горелка газовая",
+    "category": "cook",
+    "daily_price": 4.5,
+    "weight_g": 280,
+    "available": true
+  },
+  {
+    "id": 6,
+    "title": "Котёл 1 л",
+    "category": "cook",
+    "daily_price": 1.5,
+    "weight_g": 180,
+    "available": true
+  },
+  {
+    "id": 7,
+    "title": "Фонарь налобный",
+    "category": "light",
+    "daily_price": 2.5,
+    "weight_g": 90,
+    "available": true
+  },
+  {
+    "id": 8,
+    "title": "Кемпинговая лампа",
+    "category": "light",
+    "daily_price": 3.0,
+    "weight_g": 220,
+    "available": true
+  },
+  {
+    "id": 9,
+    "title": "Рюкзак 50 л",
+    "category": "pack",
+    "daily_price": 9.0,
+    "weight_g": 1300,
+    "available": true
+  },
+  {
+    "id": 10,
+    "title": "Гермомешок 20 л",
+    "category": "pack",
+    "daily_price": 1.2,
+    "weight_g": 140,
+    "available": true
+  },
+  {
+    "id": 11,
+    "title": "Треккинговые палки",
+    "category": "pack",
+    "daily_price": 3.5,
+    "weight_g": 520,
+    "available": false
+  },
+  {
+    "id": 12,
+    "title": "Сидушка",
+    "category": "sleep",
+    "daily_price": 0.8,
+    "weight_g": 60,
+    "available": true
+  }
+]

@@ -1,0 +1,233 @@
+openapi: 3.0.3
+info:
+  title: Senkel Trail API
+  version: 1.0.0
+  description: >
+    Workspace lab8-senkel-api. Фамилия Senkel. Прокат туристического снаряжения:
+    клиенты, вещи, выдачи и осмотры. Локальная проверка тех же путей —
+    python server.py в папке lab8, страница http://127.0.0.1:8088/docs.
+servers:
+  - url: http://127.0.0.1:8088
+    description: Локальная проверка
+tags:
+  - name: gear
+  - name: rentals
+  - name: auth
+  - name: weather
+paths:
+  /:
+    get:
+      summary: Имя workspace
+      responses:
+        "200":
+          description: Фамилия и имя workspace
+  /api/gear:
+    get:
+      tags: [gear]
+      summary: Список вещей
+      parameters:
+        - in: query
+          name: category
+          schema: {type: string, enum: [tent, sleep, cook, light, pack]}
+          description: Фильтр по категории
+        - in: query
+          name: available
+          schema: {type: string, enum: ["true", "false"]}
+        - in: query
+          name: page
+          schema: {type: integer, default: 1}
+        - in: query
+          name: per_page
+          schema: {type: integer, default: 10}
+        - in: query
+          name: sort
+          schema: {type: string, example: daily_price}
+          description: id, title, daily_price, weight_g. Минус впереди меняет направление.
+      responses:
+        "200":
+          description: Страница списка и meta
+    post:
+      tags: [gear]
+      summary: Создать вещь
+      security: [{bearerAuth: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [title, category, daily_price, weight_g]
+              properties:
+                title: {type: string}
+                category: {type: string}
+                daily_price: {type: number}
+                weight_g: {type: integer}
+                available: {type: boolean}
+      responses:
+        "201":
+          description: Созданная запись
+        "401":
+          description: Нет токена
+  /api/gear/{gear_id}:
+    get:
+      tags: [gear]
+      summary: Вещь по id
+      parameters:
+        - in: path
+          name: gear_id
+          required: true
+          schema: {type: integer}
+      responses:
+        "200":
+          description: Одна вещь
+        "404":
+          description: Нет записи
+    patch:
+      tags: [gear]
+      summary: Обновить вещь
+      security: [{bearerAuth: []}]
+      parameters:
+        - in: path
+          name: gear_id
+          required: true
+          schema: {type: integer}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title: {type: string}
+                available: {type: boolean}
+                daily_price: {type: number}
+      responses:
+        "200":
+          description: Обновлённая запись
+        "401":
+          description: Нет токена
+    delete:
+      tags: [gear]
+      summary: Удалить вещь
+      security: [{bearerAuth: []}]
+      parameters:
+        - in: path
+          name: gear_id
+          required: true
+          schema: {type: integer}
+      responses:
+        "200":
+          description: Удалено
+        "401":
+          description: Нет токена
+  /api/gear/{gear_id}/summary:
+    get:
+      tags: [gear]
+      summary: Сводка по вещи
+      description: Число выдач, сумма дней и выручка. Выручку считает функция rental_total.
+      parameters:
+        - in: path
+          name: gear_id
+          required: true
+          schema: {type: integer}
+      responses:
+        "200":
+          description: Агрегат
+  /api/clients:
+    get:
+      tags: [gear]
+      summary: Список клиентов
+      responses:
+        "200":
+          description: 12 клиентов из seed
+  /api/rentals:
+    get:
+      tags: [rentals]
+      summary: Список выдач
+      parameters:
+        - in: query
+          name: returned
+          schema: {type: string, enum: ["true", "false"]}
+      responses:
+        "200":
+          description: Выдачи и поле total
+    post:
+      tags: [rentals]
+      summary: Новая выдача
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [client_id, gear_id, days]
+              properties:
+                client_id: {type: integer}
+                gear_id: {type: integer}
+                days: {type: integer}
+                starts_at: {type: string}
+      responses:
+        "201":
+          description: Выдача и сумма
+  /api/weather:
+    get:
+      tags: [weather]
+      summary: Погода через Open-Meteo
+      parameters:
+        - in: query
+          name: city
+          schema: {type: string, default: Grodno}
+      responses:
+        "200":
+          description: Температура, которую вернул внешний сервис
+  /api/auth/login:
+    post:
+      tags: [auth]
+      summary: Вход
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email: {type: string, example: senkel@lab8.local}
+                password: {type: string, example: senkel-lab8}
+      responses:
+        "200":
+          description: Токен
+        "401":
+          description: Неверная пара
+  /api/auth/signup:
+    post:
+      tags: [auth]
+      summary: Регистрация
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password, full_name]
+              properties:
+                email: {type: string}
+                password: {type: string}
+                full_name: {type: string}
+      responses:
+        "201":
+          description: Токен нового пользователя
+  /api/me:
+    get:
+      tags: [auth]
+      summary: Текущий пользователь
+      security: [{bearerAuth: []}]
+      responses:
+        "200":
+          description: Профиль
+        "401":
+          description: Нет токена
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer

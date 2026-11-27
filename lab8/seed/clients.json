@@ -1,0 +1,86 @@
+[
+  {
+    "id": 1,
+    "full_name": "Сенкель Ярослав",
+    "phone": "+375291110001",
+    "member_since": "2024-03-01T10:00:00Z",
+    "active": true
+  },
+  {
+    "id": 2,
+    "full_name": "Коваль Анна",
+    "phone": "+375291110002",
+    "member_since": "2024-04-12T10:00:00Z",
+    "active": true
+  },
+  {
+    "id": 3,
+    "full_name": "Мороз Павел",
+    "phone": "+375291110003",
+    "member_since": "2024-05-03T10:00:00Z",
+    "active": true
+  },
+  {
+    "id": 4,
+    "full_name": "Гриц Елена",
+    "phone": "+375291110004",
+    "member_since": "2024-06-18T10:00:00Z",
+    "active": true
+  },
+  {
+    "id": 5,
+    "full_name": "Савич Илья",
+    "phone": "+375291110005",
+    "member_since": "2024-07-09T10:00:00Z",
+    "active": false
+  },
+  {
+    "id": 6,
+    "full_name": "Романова Дарья",
+    "phone": "+375291110006",
+    "member_since": "2024-08-21T10:00:00Z",
+    "active": true
+  },
+  {
+    "id": 7,
+    "full_name": "Петров Никита",
+    "phone": "+375291110007",
+    "member_since": "2024-09-02T10:00:00Z",
+    "active": true
+  },
+  {
+    "id": 8,
+    "full_name": "Лебедь Мария",
+    "phone": "+375291110008",
+    "member_since": "2024-10-14T10:00:00Z",
+    "active": true
+  },
+  {
+    "id": 9,
+    "full_name": "Орлов Артём",
+    "phone": "+375291110009",
+    "member_since": "2025-01-11T10:00:00Z",
+    "active": true
+  },
+  {
+    "id": 10,
+    "full_name": "Волк Ольга",
+    "phone": "+375291110010",
+    "member_since": "2025-03-19T10:00:00Z",
+    "active": true
+  },
+  {
+    "id": 11,
+    "full_name": "Крот Денис",
+    "phone": "+375291110011",
+    "member_since": "2025-06-07T10:00:00Z",
+    "active": true
+  },
+  {
+    "id": 12,
+    "full_name": "Ясень Алина",
+    "phone": "+375291110012",
+    "member_since": "2025-09-23T10:00:00Z",
+    "active": true
+  }
+]

@@ -1,0 +1,86 @@
+[
+  {
+    "id": 1,
+    "gear_id": 1,
+    "checked_at": "2026-11-01T12:00:00Z",
+    "passed": true,
+    "note": "Дуги целые, тент без дыр"
+  },
+  {
+    "id": 2,
+    "gear_id": 2,
+    "checked_at": "2026-10-20T12:00:00Z",
+    "passed": true,
+    "note": "Колья на месте"
+  },
+  {
+    "id": 3,
+    "gear_id": 3,
+    "checked_at": "2026-11-18T12:00:00Z",
+    "passed": true,
+    "note": "Молния ходит"
+  },
+  {
+    "id": 4,
+    "gear_id": 4,
+    "checked_at": "2026-09-01T12:00:00Z",
+    "passed": false,
+    "note": "Порван угол, в прокат не давать"
+  },
+  {
+    "id": 5,
+    "gear_id": 5,
+    "checked_at": "2026-10-11T12:00:00Z",
+    "passed": true,
+    "note": "Пьезо щёлкает"
+  },
+  {
+    "id": 6,
+    "gear_id": 6,
+    "checked_at": "2026-10-11T12:00:00Z",
+    "passed": true,
+    "note": "Крышка плотная"
+  },
+  {
+    "id": 7,
+    "gear_id": 7,
+    "checked_at": "2026-11-05T12:00:00Z",
+    "passed": true,
+    "note": "Свет ровный"
+  },
+  {
+    "id": 8,
+    "gear_id": 8,
+    "checked_at": "2026-11-05T12:00:00Z",
+    "passed": true,
+    "note": "Батареи свежие"
+  },
+  {
+    "id": 9,
+    "gear_id": 9,
+    "checked_at": "2026-09-28T12:00:00Z",
+    "passed": true,
+    "note": "Швы целые"
+  },
+  {
+    "id": 10,
+    "gear_id": 10,
+    "checked_at": "2026-09-28T12:00:00Z",
+    "passed": true,
+    "note": "Клапан держит"
+  },
+  {
+    "id": 11,
+    "gear_id": 11,
+    "checked_at": "2026-08-30T12:00:00Z",
+    "passed": false,
+    "note": "Сломан фиксатор, в ремонте"
+  },
+  {
+    "id": 12,
+    "gear_id": 12,
+    "checked_at": "2026-11-02T12:00:00Z",
+    "passed": true,
+    "note": "Пенка не рвётся"
+  }
+]
