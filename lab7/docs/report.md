@@ -13,6 +13,8 @@
 * [exports/lab7-senkel.html](../exports/lab7-senkel.html)
 * CSV рядом: `cameras.csv`, `repairs.csv`, `parts.csv`, `frames.csv`
 
+![Главная страница и камеры](../screenshots/01-main-page.png)
+
 В каждой базе 12 записей. Связи проверяет [build_export.py](../build_export.py): заказ и кадр ссылаются только на существующую камеру, у запчасти то же самое.
 
 ## 2. Промпт, ответ и что я поправил
@@ -48,6 +50,12 @@ if(empty(prop("Closed")), dateBetween(now(), prop("Opened"), "days"), dateBetwee
 ```
 
 На 27.11.2026 заказ «Шторки Zenit-E» открыт 2 ноября и ещё не закрыт: 25 дней, статус «диагностика», текст «просрочен, 25 дн.». «Чистка FED-2» закрыта 12 августа, в ней 11 дней и текст «закрыт за 11 дн.».
+
+![Заказы](../screenshots/03-repairs.png)
+
+![Запчасти и связи](../screenshots/04-relations.png)
+
+![Кадры и формула](../screenshots/05-formula.png)
 
 Кнопка «Закрыть заказ» пишет Status = готов и Closed = время нажатия.
 

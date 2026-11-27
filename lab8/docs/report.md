@@ -69,6 +69,16 @@
 * `GET /api/clients` отдал 12 записей. `GET /` отдал workspace `lab8-senkel-api` и фамилию Senkel.
 * `GET /api/weather?city=Grodno` вернул город Гродно, широту 53.6758, долготу 23.82887 и температуру −2.4 °C. Это уже ответ нашего API, источник в поле `source` — open-meteo.
 
+![Имя workspace](../screenshots/01-docs.png)
+
+![Список палаток](../screenshots/02-gear-list.png)
+
+![Сводка по палатке](../screenshots/03-summary.png)
+
+![Погода Гродно](../screenshots/04-weather.png)
+
+![401 без токена и вход](../screenshots/05-auth.png)
+
 ## 5. Ачивки
 
 **Ачивка 1: агрегация.** `GET /api/gear/{id}/summary` считает число связанных выдач, сумму дней и выручку. Для палатки это 2, 5 и 92.5. Рядом лежит последний осмотр по `checked_at`.
