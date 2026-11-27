@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Senkel Trail API</title>
+  <style>
+    body { margin: 0; background: #f4f7f2; color: #14221c; font: 18px/1.4 "Segoe UI", sans-serif; }
+    main { max-width: 920px; margin: 0 auto; padding: 24px 16px 48px; }
+    .surname { color: #1b4332; font-weight: 700; }
+    h1 { font-weight: 500; }
+    button { font: 16px "Segoe UI", sans-serif; background: #1b4332; color: #fff; border: 0; border-radius: 8px; padding: 10px 14px; margin: 0 8px 8px 0; cursor: pointer; }
+    pre { background: #fff; border: 1px solid #d5ddd6; padding: 12px; overflow: auto; font-size: 14px; }
+  </style>
+</head>
+<body>
+<main>
+  <div class="surname">Senkel</div>
+  <h1>lab8-senkel-api</h1>
+  <p>Кнопки ходят в тот же API. Пароль для входа уже подставлен: senkel@lab8.local / senkel-lab8.</p>
+  <button data-call="list">Список палаток</button>
+  <button data-call="summary">Сводка палатки</button>
+  <button data-call="open">Что ещё не вернули</button>
+  <button data-call="weather">Погода Гродно</button>
+  <button data-call="denied">Правка без токена</button>
+  <button data-call="login">Войти и поправить</button>
+  <pre id="out">Нажми кнопку.</pre>
+</main>
+<script>
+var out = document.getElementById("out");
+var token = "";
+
+function show(title, status, body) {
+  out.textContent = title + "\nHTTP " + status + "\n\n" + body;
+}
+
+async function call(path, options) {
+  var response = await fetch(path, options);
+  var text = await response.text();
+  try { text = JSON.stringify(JSON.parse(text), null, 2); } catch (error) {}
+  return { status: response.status, text: text };
+}
+
+document.body.addEventListener("click", async function (event) {
+  var button = event.target.closest("[data-call]");
+  if (!button) return;
+  var kind = button.dataset.call;
+  if (kind === "list") {
+    var list = await call("/api/gear?category=tent&page=1&per_page=5&sort=daily_price");
+    show("GET /api/gear?category=tent", list.status, list.text);
+  }
+  if (kind === "summary") {
+    var summary = await call("/api/gear/1/summary");
+    show("GET /api/gear/1/summary", summary.status, summary.text);
+  }
+  if (kind === "open") {
+    var rentals = await call("/api/rentals?returned=false");
+    show("GET /api/rentals?returned=false", rentals.status, rentals.text);
+  }
+  if (kind === "weather") {
+    var weather = await call("/api/weather?city=Grodno");
+    show("GET /api/weather?city=Grodno", weather.status, weather.text);
+  }
+  if (kind === "denied") {
+    var denied = await call("/api/gear/1", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ available: false }) });
+    show("PATCH /api/gear/1 без токена", denied.status, denied.text);
+  }
+  if (kind === "login") {
+    var login = await call("/api/auth/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: "senkel@lab8.local", password: "senkel-lab8" }) });
+    token = JSON.parse(login.text).data.token;
+    var patched = await call("/api/gear/12", { method: "PATCH", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token }, body: JSON.stringify({ available: false }) });
+    show("Вход, затем PATCH /api/gear/12 с токеном", patched.status, login.text + "\n\n" + patched.text);
+  }
+});
+</script>
+</body>
+</html>

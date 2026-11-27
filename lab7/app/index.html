@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Senkel's Camera Bench</title>
+  <style>
+    body { margin: 0; background: #faf7f2; color: #1c1917; font: 16px/1.4 Georgia, serif; }
+    header { padding: 20px 24px 8px; }
+    .surname { color: #9a3412; font-weight: 700; letter-spacing: .04em; }
+    h1 { font-weight: normal; margin: 6px 0; }
+    main { padding: 0 24px 40px; }
+    nav button, .next { font: 15px "Segoe UI", sans-serif; border: 0; background: #44403c; color: #fff; border-radius: 8px; padding: 8px 12px; margin: 0 6px 6px 0; cursor: pointer; }
+    nav button.on { background: #9a3412; }
+    table { border-collapse: collapse; width: 100%; background: #fff; margin: 8px 0 18px; }
+    th, td { border: 1px solid #e7e5e4; padding: 6px 8px; text-align: left; }
+    th { background: #44403c; color: #fff; }
+    tr.pick { cursor: pointer; }
+    tr.on { background: #ffedd5; }
+    .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .col { background: #fff; border: 1px solid #e7e5e4; border-radius: 10px; padding: 8px; min-height: 80px; }
+    .card { background: #faf7f2; border-radius: 8px; padding: 8px; margin-top: 8px; }
+    .note { background: #fff; border: 1px solid #e7e5e4; border-radius: 10px; padding: 10px 12px; }
+    @media (max-width: 800px) { .board { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+<header>
+  <div class="surname">Senkel · ИИ-241 · lab7-senkel-notion</div>
+  <h1>Senkel's Camera Bench</h1>
+  <p>Нажми камеру. Справа останутся только её заказ, запчасти и кадры. Кнопка на заказе двигает статус.</p>
+</header>
+<main>
+  <nav>
+    <button class="on" data-view="table">Таблица</button>
+    <button data-view="board">Канбан</button>
+  </nav>
+  <div id="tableView"></div>
+  <div id="boardView" hidden></div>
+</main>
+<script>
+var cameras = [
+  ["Zenit-E","Zenit","35mm",1972,"в ремонте",1,1,45],
+  ["Zenit-TTL","Zenit","35mm",1981,"на полке",1,0,18],
+  ["FED-2","FED","35mm",1958,"готов",1,0,15],
+  ["FED-5","FED","35mm",1977,"в ремонте",1,1,30],
+  ["Zorki-4","Zorki","35mm",1964,"на полке",1,0,55],
+  ["Kiev-4","Kiev","35mm",1960,"готов",1,0,40],
+  ["Kiev-88","Kiev","120",1984,"в ремонте",1,1,80],
+  ["Praktica LTL","Praktica","35mm",1973,"готов",1,0,35],
+  ["Smena-8M","Lomo","35mm",1975,"на полке",1,0,8],
+  ["Lubitel-166","Lomo","120",1980,"готов",1,0,20],
+  ["Moskva-5","KMZ","120",1958,"в ремонте",1,1,25],
+  ["Agfa Isolette","Other","120",1952,"продан",1,0,60]
+];
+var repairs = [
+  {name:"Шторки Zenit-E", camera:"Zenit-E", days:25, cost:45, status:"диагностика"},
+  {name:"Дальномер FED-5", camera:"FED-5", days:38, cost:30, status:"запчасти"},
+  {name:"Задник Kiev-88", camera:"Kiev-88", days:73, cost:80, status:"сборка"},
+  {name:"Мех Moskva-5", camera:"Moskva-5", days:17, cost:25, status:"диагностика"},
+  {name:"Чистка FED-2", camera:"FED-2", days:11, cost:15, status:"готов"},
+  {name:"Юстировка Kiev-4", camera:"Kiev-4", days:14, cost:40, status:"готов"},
+  {name:"Затвор Praktica", camera:"Praktica LTL", days:9, cost:35, status:"готов"},
+  {name:"Объектив Lubitel", camera:"Lubitel-166", days:7, cost:20, status:"готов"},
+  {name:"Протяжка Zenit-TTL", camera:"Zenit-TTL", days:6, cost:18, status:"готов"},
+  {name:"Шторки Zorki-4", camera:"Zorki-4", days:25, cost:55, status:"готов"},
+  {name:"Корпус Smena-8M", camera:"Smena-8M", days:2, cost:8, status:"готов"},
+  {name:"Мех Agfa Isolette", camera:"Agfa Isolette", days:50, cost:60, status:"готов"}
+];
+var parts = [
+  ["Шторки матерчатые","шторки",22,4,"Zenit-E; Zenit-TTL; Zorki-4",88],
+  ["Пружина затвора","пружина",3.5,15,"Zenit-E; FED-5; Praktica LTL",52.5],
+  ["Зеркало дальномера","дальномер",12,2,"FED-2; FED-5; Kiev-4",24],
+  ["Кожзам чёрный","кожзам",6,8,"Zenit-E; Zenit-TTL; FED-5",48],
+  ["Мех 6x9","кожзам",28,1,"Moskva-5; Agfa Isolette",28],
+  ["Экран фокусировочный","объектив",18,2,"Kiev-88",36],
+  ["Объектив T-22","объектив",40,1,"Lubitel-166",40],
+  ["Крышка корпуса","кожзам",4,6,"Smena-8M",24],
+  ["Шестерня протяжки","пружина",7,5,"Zorki-4; FED-2",35],
+  ["Призма TTL","дальномер",25,1,"Zenit-TTL",25],
+  ["Задняя крышка 6x6","кожзам",15,2,"Kiev-88",30],
+  ["Трос спуска","пружина",2.5,10,"Praktica LTL; Kiev-4",25]
+];
+var frames = [
+  ["Двор, пасмурно","Zenit-E","1/125","годный кадр"],
+  ["Окно мастерской","Zenit-TTL","1/60","годный кадр"],
+  ["Забор после чистки","FED-2","1/250","годный кадр"],
+  ["Проба дальномера","FED-5","1/30","переснять"],
+  ["Мост через Нёман","Zorki-4","1/125","годный кадр"],
+  ["Портрет у стены","Kiev-4","1/60","годный кадр"],
+  ["Двор, 6x6","Kiev-88","1/125","переснять"],
+  ["Лестница корпуса","Praktica LTL","1/250","годный кадр"],
+  ["Цветок на окне","Smena-8M","1/60","годный кадр"],
+  ["Скамейка в парке","Lubitel-166","1/125","годный кадр"],
+  ["Крыша, мех","Moskva-5","1/30","переснять"],
+  ["Набережная","Agfa Isolette","1/100","годный кадр"]
+];
+var order = ["диагностика","запчасти","сборка","готов"];
+var selected = "";
+
+function statusText(row) {
+  if (row.status === "готов") return "закрыт за " + row.days + " дн.";
+  if (row.days > 14) return "просрочен, " + row.days + " дн.";
+  return "в работе " + row.days + " дн.";
+}
+function rollup(name) {
+  var rows = repairs.filter(function (row) { return row.camera === name; });
+  return {
+    count: rows.length,
+    open: rows.filter(function (row) { return row.status !== "готов"; }).length,
+    spent: rows.reduce(function (sum, row) { return sum + row.cost; }, 0)
+  };
+}
+function table(headers, rows) {
+  return "<table><tr>" + headers.map(function (h) { return "<th>" + h + "</th>"; }).join("") + "</tr>" +
+    rows.join("") + "</table>";
+}
+function draw() {
+  var cameraRows = cameras.map(function (row) {
+    var stat = rollup(row[0]);
+    return "<tr class='pick" + (selected === row[0] ? " on" : "") + "' data-camera='" + row[0] + "'><td>" +
+      [row[0], row[1], row[2], row[3], row[4], stat.count, stat.open, stat.spent].join("</td><td>") + "</td></tr>";
+  });
+  var shownRepairs = repairs.filter(function (row) { return !selected || row.camera === selected; });
+  var repairRows = shownRepairs.map(function (row, index) {
+    var realIndex = repairs.indexOf(row);
+    return "<tr><td>" + row.name + "</td><td>" + row.camera + "</td><td>" + row.cost + "</td><td>" + row.status +
+      "</td><td>" + statusText(row) + "</td><td><button class='next' data-repair='" + realIndex + "'>Следующий этап</button></td></tr>";
+  });
+  var partRows = parts.filter(function (row) { return !selected || row[4].indexOf(selected) !== -1; })
+    .map(function (row) { return "<tr><td>" + row.join("</td><td>") + "</td></tr>"; });
+  var frameRows = frames.filter(function (row) { return !selected || row[1] === selected; })
+    .map(function (row) { return "<tr><td>" + row.join("</td><td>") + "</td></tr>"; });
+  document.getElementById("tableView").innerHTML =
+    "<h2>Камеры</h2>" + table(["Name","Brand","Format","Year","Condition","Repairs","Open","Spent"], cameraRows) +
+    "<div class='note'>Выбрано: " + (selected || "все камеры") + ". Open и Spent — rollup по заказам. StatusText считается формулой.</div>" +
+    "<h2>Заказы</h2>" + table(["Name","Camera","CostBYN","Status","StatusText","Кнопка"], repairRows) +
+    "<h2>Запчасти</h2>" + table(["Name","Kind","PriceBYN","InStock","Cameras","StockValue"], partRows) +
+    "<h2>Пробные кадры</h2>" + table(["Name","Camera","Shutter","Verdict"], frameRows);
+  document.getElementById("boardView").innerHTML = "<div class='board'>" + order.map(function (status) {
+    var cards = repairs.filter(function (row) { return row.status === status && (!selected || row.camera === selected); })
+      .map(function (row) { return "<div class='card'><b>" + row.name + "</b><br>" + row.camera + "<br>" + statusText(row) + "</div>"; }).join("");
+    return "<div class='col'><b>" + status + "</b>" + cards + "</div>";
+  }).join("") + "</div>";
+}
+document.body.addEventListener("click", function (event) {
+  var camera = event.target.closest("[data-camera]");
+  if (camera) {
+    selected = selected === camera.dataset.camera ? "" : camera.dataset.camera;
+    draw();
+    return;
+  }
+  var button = event.target.closest("[data-repair]");
+  if (button) {
+    var row = repairs[Number(button.dataset.repair)];
+    var next = order.indexOf(row.status) + 1;
+    if (next < order.length) row.status = order[next];
+    draw();
+    return;
+  }
+  var view = event.target.closest("[data-view]");
+  if (view) {
+    document.querySelectorAll("nav button").forEach(function (item) { item.classList.toggle("on", item === view); });
+    document.getElementById("tableView").hidden = view.dataset.view !== "table";
+    document.getElementById("boardView").hidden = view.dataset.view !== "board";
+  }
+});
+draw();
+</script>
+</body>
+</html>

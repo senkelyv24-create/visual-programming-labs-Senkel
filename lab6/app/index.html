@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>lab6-senkel-hello</title>
+  <style>
+    body { margin: 0; background: #cfd6cf; font-family: "Segoe UI", sans-serif; color: #081c15; }
+    .phone { width: 390px; margin: 24px auto; background: #f4f7f2; min-height: 760px; border-radius: 28px; overflow: hidden; box-shadow: 0 12px 30px rgba(0,0,0,.18); position: relative; }
+    .bar { background: #081c15; color: #fff; padding: 10px 16px; display: flex; justify-content: space-between; font-size: 13px; }
+    .title { background: #1b4332; color: #fff; text-align: center; padding: 12px; font-size: 18px; }
+    .body { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .surname { text-align: center; color: #1b4332; font-weight: 700; font-size: 20px; }
+    h1 { margin: 0; text-align: center; font-size: 22px; }
+    input, button, a.btn { font: 17px "Segoe UI", sans-serif; border-radius: 8px; }
+    input { border: 1px solid #c5cfc6; padding: 12px; }
+    button, a.btn { border: 0; background: #1b4332; color: #fff; padding: 12px; text-align: center; text-decoration: none; }
+    .alt { background: #2d6a4f; }
+    .dark { background: #081c15; }
+    .row { display: flex; gap: 8px; }
+    .row > * { flex: 1; }
+    .result { text-align: center; font-size: 18px; min-height: 28px; }
+    .about { background: #fff; border: 1px solid #c5cfc6; border-radius: 8px; padding: 12px; font-size: 15px; }
+    .toast { position: absolute; left: 20px; right: 20px; bottom: 24px; background: #222; color: #fff; text-align: center; border-radius: 20px; padding: 10px 14px; display: none; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="bar"><span>Senkel Hello</span><span id="clock"></span></div>
+    <div class="title" id="screenTitle">Приветствие</div>
+
+    <div class="body" id="greet">
+      <div class="surname">Senkel</div>
+      <h1>Введите имя</h1>
+      <input id="name" placeholder="Ваше имя">
+      <button id="greetBtn">Поздороваться</button>
+      <div class="result" id="greetResult">Здесь будет приветствие</div>
+      <div class="row">
+        <button id="speakBtn">Озвучить</button>
+        <button class="alt" id="toCalc">Калькулятор</button>
+      </div>
+      <a class="btn dark" href="https://www.grsu.by" target="_blank">Сайт ГрГУ</a>
+    </div>
+
+    <div class="body hidden" id="calc">
+      <div class="surname">Senkel</div>
+      <div class="about">О приложении. Лабораторная 6, ТВП. Сенкель Ярослав, ИИ-241. Имя хранится в браузере и читается при следующем открытии.</div>
+      <button class="dark" id="back">Назад</button>
+      <h1>Калькулятор</h1>
+      <input id="numA" inputmode="decimal" placeholder="Число A">
+      <input id="numB" inputmode="decimal" placeholder="Число B">
+      <div class="row">
+        <button id="add">Сложить</button>
+        <button class="alt" id="sub">Вычесть</button>
+      </div>
+      <div class="result" id="calcResult">Здесь будет результат</div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+  </div>
+  <script>
+    var nameBox = document.getElementById("name");
+    var greetResult = document.getElementById("greetResult");
+    var toast = document.getElementById("toast");
+    var saved = localStorage.getItem("lab6-senkel-name") || "";
+
+    document.getElementById("clock").textContent = new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+
+    if (saved) {
+      nameBox.value = saved;
+      greetResult.textContent = "С возвращением, " + saved + "!";
+    }
+
+    function showToast(text) {
+      toast.textContent = text;
+      toast.style.display = "block";
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(function () { toast.style.display = "none"; }, 2500);
+    }
+
+    function speak(text) {
+      if (!window.speechSynthesis) return;
+      var utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "ru-RU";
+      speechSynthesis.cancel();
+      speechSynthesis.speak(utter);
+    }
+
+    document.getElementById("greetBtn").onclick = function () {
+      var name = nameBox.value.trim();
+      if (!name) {
+        greetResult.textContent = "Введите имя!";
+        return;
+      }
+      var text = "Привет, " + name + "!";
+      greetResult.textContent = text;
+      localStorage.setItem("lab6-senkel-name", name);
+      showToast(text);
+      speak(text);
+    };
+
+    document.getElementById("speakBtn").onclick = function () {
+      var text = greetResult.textContent;
+      if (!nameBox.value.trim() || text === "Здесь будет приветствие" || text === "Введите имя!") {
+        showToast("Сначала введите имя и поздоровайтесь");
+        return;
+      }
+      speak(text);
+    };
+
+    function calculate(sign) {
+      var a = document.getElementById("numA").value.trim();
+      var b = document.getElementById("numB").value.trim();
+      var out = document.getElementById("calcResult");
+      if (!a || !b) {
+        out.textContent = "Введите оба числа";
+        return;
+      }
+      var left = Number(a.replace(",", "."));
+      var right = Number(b.replace(",", "."));
+      if (Number.isNaN(left) || Number.isNaN(right)) {
+        out.textContent = "Введите оба числа";
+        return;
+      }
+      var value = sign === "+" ? left + right : left - right;
+      out.textContent = (sign === "+" ? "Сумма: " : "Разность: ") + value;
+    }
+
+    document.getElementById("add").onclick = function () { calculate("+"); };
+    document.getElementById("sub").onclick = function () { calculate("-"); };
+    document.getElementById("toCalc").onclick = function () {
+      document.getElementById("greet").classList.add("hidden");
+      document.getElementById("calc").classList.remove("hidden");
+      document.getElementById("screenTitle").textContent = "О приложении";
+    };
+    document.getElementById("back").onclick = function () {
+      document.getElementById("calc").classList.add("hidden");
+      document.getElementById("greet").classList.remove("hidden");
+      document.getElementById("screenTitle").textContent = "Приветствие";
+    };
+  </script>
+</body>
+</html>
